@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בחר תוכנית</title>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<style>
+  body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0f172a;color:#fff}
+  main{max-width:820px;margin:0 auto;padding:40px 20px}
+  h1{text-align:center;margin-bottom:8px}
+  p.sub{text-align:center;color:#94a3b8;margin-top:0}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:30px}
+  .card{background:#1e293b;border:2px solid transparent;border-radius:16px;padding:24px;position:relative}
+  .card.pro{border-color:#6366f1}
+  .badge{position:absolute;top:-12px;right:20px;background:#6366f1;border-radius:10px;padding:2px 12px;font-size:12px}
+  .price{font-size:34px;font-weight:800}
+  .price small{font-size:14px;color:#94a3b8;font-weight:400}
+  ul{padding:0;list-style:none;color:#cbd5e1;line-height:2}
+  li::before{content:"✓ ";color:#6366f1}
+  button{width:100%;padding:14px;border:0;border-radius:12px;background:#6366f1;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>בחר תוכנית</h1>
+  <p class="sub">אפשר לשדרג או לבטל בכל רגע</p>
+  <div class="plans" id="plans"></div>
+</main>
+<script>
+// TODO: החלף בפרטים האמיתיים שלך מ-Paddle (Developer tools → Authentication, ו-Catalog → Prices)
+const CONFIG = {
+  environment: 'sandbox',               // למחוק את השורה הזו כשעוברים ל-live
+  clientToken: 'test_XXXXXXXXXXXXXXXX', // Client-side token
+  plans: [
+    { name: 'בסיסית', price: '₪29', period: 'לחודש', priceId: 'pri_BASIC_XXXX',
+      features: ['גישה לתכונות הבסיסיות', 'תמיכה במייל', 'עד 3 פרויקטים'] },
+    { name: 'פרו', price: '₪79', period: 'לחודש', priceId: 'pri_PRO_XXXX', popular: true,
+      features: ['כל מה שבבסיסית', 'פרויקטים ללא הגבלה', 'תמיכה בעדיפות', 'דוחות מתקדמים'] },
+  ],
+};
+
+if (CONFIG.environment === 'sandbox') Paddle.Environment.set('sandbox');
+Paddle.Initialize({ token: CONFIG.clientToken });
+
+const root = document.getElementById('plans');
+CONFIG.plans.forEach(p => {
+  const el = document.createElement('div');
+  el.className = 'card' + (p.popular ? ' pro' : '');
+  el.innerHTML = (p.popular ? '<span class="badge">הכי פופולרי</span>' : '') +
+    `<h2>${p.name}</h2><div class="price">${p.price} <small>${p.period}</small></div>` +
+    `<ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul><button>המשך לתשלום</button>`;
+  el.querySelector('button').onclick = () =>
+    Paddle.Checkout.open({ items: [{ priceId: p.priceId, quantity: 1 }], settings: { locale: 'he' } });
+  root.appendChild(el);
+});
+</script>
+</body>
+</html>
