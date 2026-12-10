@@ -1,11 +1,5 @@
-<div align="center">
+# מסך תשלום (RevenueCat)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-
-  <h1>Built with AI Studio</h2>
-
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+1. הכנס את ה-Public API Key ב-`App.js`.
+2. ב-RevenueCat: הגדר Offering נוכחי עם 2 החבילות ופרסם את הפייווול.
+3. `npm install` ואז `npx expo run:android` / `run:ios` (דורש development build, לא Expo Go).
