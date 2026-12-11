@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" direction="rtl">
+  <rect width="1080" height="1920" fill="#FFF8F2"/>
+  <circle cx="900" cy="200" r="260" fill="#FF6B3D" opacity=".15"/>
+  <text x="980" y="300" text-anchor="end" font-family="Heebo, Arial" font-weight="800" font-size="110" fill="#1F2A44">שיעור מתמטיקה</text>
+  <text x="980" y="430" text-anchor="end" font-family="Heebo, Arial" font-weight="800" font-size="110" fill="#FF6B3D">תמורת בייביסיטר</text>
+  <g transform="translate(540,960)">
+    <circle cx="-230" cy="0" r="170" fill="#1F2A44"/><text x="-230" y="25" text-anchor="middle" font-family="Heebo, Arial" font-weight="800" font-size="80" fill="#fff">מציע</text>
+    <circle cx="230" cy="0" r="170" fill="#FF6B3D"/><text x="230" y="25" text-anchor="middle" font-family="Heebo, Arial" font-weight="800" font-size="80" fill="#fff">מבקש</text>
+    <path d="M-40 -40 H40 M20 -60 L40 -40 L20 -20 M40 40 H-40 M-20 20 L-40 40 L-20 60" stroke="#2BB673" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="540" y="1400" text-anchor="middle" font-family="Heebo, Arial" font-weight="800" font-size="90" fill="#1F2A44">מחליפים כישורים, לא כסף</text>
+  <rect x="290" y="1560" width="500" height="130" rx="65" fill="#FF6B3D"/>
+  <text x="540" y="1645" text-anchor="middle" font-family="Heebo, Arial" font-weight="800" font-size="60" fill="#fff">Gesta · הורדה חינם</text>
+</svg>
