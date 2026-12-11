@@ -9,3 +9,6 @@
   <a href="https://aistudio.google.com/apps">Start building</a>
 
 </div>
+
+## צוות סוכני AI שיווקי
+בתיקיית `.claude/agents/`: `team-lead` (מנהל), `lead-finder`, `graphic-designer`, `campaigner`.
