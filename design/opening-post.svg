@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" direction="rtl">
+  <rect width="1080" height="1350" fill="#FFF8F0"/>
+  <circle cx="930" cy="170" r="260" fill="#F28C3C" opacity="0.95"/>
+  <circle cx="120" cy="1250" r="170" fill="#1F8A7A" opacity="0.18"/>
+  <g font-family="Heebo, Rubik, Arial, sans-serif" text-anchor="end">
+    <text x="960" y="560" font-size="150" font-weight="700" fill="#1F8A7A">גסטה</text>
+    <text x="960" y="700" font-size="76" font-weight="700" fill="#1E2A32">פה כדי לעזור.</text>
+    <text x="960" y="810" font-size="44" fill="#1E2A32">לפעמים צריך רק יד אחת</text>
+    <text x="960" y="870" font-size="44" fill="#1E2A32">בדרך הנכונה.</text>
+    <rect x="360" y="1030" width="600" height="110" rx="55" fill="#1F8A7A"/>
+    <text x="660" y="1103" font-size="44" font-weight="700" fill="#FFF8F0" text-anchor="middle">שלחו לנו הודעה</text>
+  </g>
+</svg>
