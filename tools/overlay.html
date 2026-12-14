@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}body{width:720px;height:1280px;overflow:hidden;font-family:'DejaVu Sans',sans-serif;background:transparent;position:relative}
+#bg{position:absolute;inset:0;background:linear-gradient(160deg,#10285a,#0b1530 60%,#1a0f3a)}
+#screen{position:absolute;top:130px;left:107px;width:506px;height:341px;border-radius:6px;background:#0a1228;overflow:hidden;box-shadow:0 0 40px #3a6bff88}
+#screen .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-weight:bold;text-align:center}
+#flash{font-size:96px;color:#fff;background:#e5132b;padding:10px 40px;border-radius:12px}
+#anchor{position:absolute;left:0;right:0;top:560px;height:480px}
+#cap{position:absolute;left:30px;right:30px;top:1010px;text-align:center;color:#fff;font-size:44px;font-weight:bold;background:#000a;padding:16px;border-radius:14px;min-height:90px}
+#bar{position:absolute;bottom:0;left:0;right:0;height:170px;background:#e5132b}
+#bar .tag{position:absolute;top:-34px;right:30px;background:#fff;color:#e5132b;font-weight:bold;font-size:30px;padding:6px 22px}
+#bar .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:46px;font-weight:bold;text-align:center;padding:0 20px}
+#clock{position:absolute;top:30px;left:30px;color:#fff;font-size:30px;font-weight:bold}
+#logo{position:absolute;inset:0;background:#e5132b;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;opacity:0}
+</style><body><div id="clock">LIVE • 20:00</div>
+<div id="screen" style="display:none"><div class="big" id="s1"><div id="flash">מבזק!</div></div>
+<div class="big" id="s2" style="opacity:0"><svg width="430" height="250" viewBox="0 0 520 300"><g id="charger"><rect x="20" y="110" width="110" height="80" rx="10" fill="#888"/><path d="M130 150 H170 L190 120 M170 150 L190 180" stroke="#aaa" stroke-width="8" fill="none"/><path d="M30 100 L90 30 M60 90 L110 40" stroke="#ff4" stroke-width="6"/></g><text x="230" y="170" font-size="70" fill="#fff">⇄</text><g id="phone"><rect x="360" y="40" width="110" height="220" rx="18" fill="#222" stroke="#ddd" stroke-width="6"/><circle cx="415" cy="235" r="10" fill="#555"/></g></svg><div style="font-size:42px;margin-top:6px">מטען ⇄ אייפון ישן</div></div>
+<div class="big" id="s3" style="opacity:0"><div style="font-size:120px;font-weight:bold">ג'סטה</div><div style="font-size:50px;color:#ffd84a;margin-top:10px">נכנסים עכשיו!</div></div></div>
+<svg id="anchor" style="display:none" viewBox="0 0 720 480"><rect x="0" y="360" width="720" height="120" fill="#2b2f45"/>
+<path d="M180 480 L200 300 Q360 250 520 300 L540 480Z" fill="#c4163a"/><path d="M330 300 L360 400 L390 300Z" fill="#fff"/>
+<rect x="335" y="250" width="50" height="60" fill="#f1c9a5"/>
+<path d="M230 190 Q230 60 360 60 Q490 60 490 190 L490 300 L440 300 L440 170 L280 170 L280 300 L230 300Z" fill="#3a1d12"/>
+<ellipse cx="360" cy="185" rx="85" ry="105" fill="#f6d2b0"/>
+<path d="M270 150 Q360 70 450 150 Q400 120 360 125 Q310 120 270 150Z" fill="#3a1d12"/>
+<ellipse cx="325" cy="175" rx="9" ry="12" fill="#222"/><ellipse cx="395" cy="175" rx="9" ry="12" fill="#222"/>
+<path d="M305 155 Q325 145 345 155M375 155 Q395 145 415 155" stroke="#3a1d12" stroke-width="5" fill="none"/>
+<ellipse id="mouth" cx="360" cy="235" rx="26" ry="6" fill="#8a1c2b"/>
+<rect x="0" y="400" width="720" height="80" fill="#1c1f33"/></svg>
+<div id="cap"></div><div id="bar"><div class="tag">מבזק</div><div class="t" id="tk"></div></div>
+<div id="logo"><div style="font-size:190px;font-weight:bold">ג'סטה</div><div style="font-size:64px;margin-top:20px">נכנסים עכשיו!</div></div>
+<script>
+const caps=[[0,2,""],[2,6,"צריכים החלפה למטען?"],[6,10,"תמורת אייפון ישן! סתם תמורה, בשושו."],[10,15,"עכשיו נכנסים לג'סטה!"]];
+const tick=[[0,2,"הפסקנו את השידור לידיעה חשובה"],[2,6,"מבזק: המטען שלכם מת?"],[6,10,"מטען תמורת אייפון ישן"],[10,15,"ג'סטה - נכנסים עכשיו"]];
+function pick(a,t){for(const x of a)if(t>=x[0]&&t<x[1])return x[2];return a[a.length-1][2]}
+function render(t){
+ cap.textContent=pick(caps,t);cap.style.visibility=pick(caps,t)?'visible':'hidden';tk.textContent=pick(tick,t);
+ const f=t<2&&Math.floor(t*6)%2==0;flash.style.background=f?'#fff':'#e5132b';flash.style.color=f?'#e5132b':'#fff';
+ s1.style.opacity=t<6?1:0;s2.style.opacity=(t>=6&&t<10)?1:0;s3.style.opacity=(t>=10)?1:0;
+ const sp=t>=2&&t<14.2&&!(t>=5.9&&t<6.3);
+ mouth.setAttribute('ry',sp?6+Math.abs(Math.sin(t*14))*22:6);
+ const k=Math.max(0,Math.min(1,(t-6)/0.4));charger.setAttribute('transform','translate('+(Math.sin(t*10)*3)+',0)');
+ if(0)anchor.style.transform='translateY('+(Math.sin(t*3)*3)+'px)';
+ const L=t>=12.5?Math.min(1,(t-12.5)/0.4):0;logo.style.opacity=L;
+}
+render(0)</script></body></html>
