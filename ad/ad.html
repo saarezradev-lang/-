@@ -51,23 +51,23 @@ svg#a{position:absolute;left:290px;top:790px;width:500px;height:700px}
 <div id="sub"></div><div id="wipe"></div>
 <div id="end"><div class="l">ג'סטה</div><div class="s">נכנסים עכשיו</div></div>
 <script>
-const L=[[.6,2.7,"צריכים החלפה למטען?"],[2.9,4.9,"תמורת אייפון ישן!"],[5.3,7.9,"סתם תמורה, בשושו."],[8.3,11,"עכשיו נכנסים לג'סטה!"]];
-const cuts=[0.6,2.9,5.3,8.3,11.6];
+const L=[[.5,3.22,"צריכים החלפה למטען?"],[4.0,5.93,"תמורת אייפון ישן!"],[6.6,8.41,"סתם תמורה, בשושו."],[9.0,10.84,"עכשיו נכנסים לג'סטה!"]];
+const cuts=[0.5,4.0,6.6,9.0,11.2];
 const $=id=>document.getElementById(id);
 const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
 window.render=function(t){
  let sub="",talk=false;
  for(const [a,b,s] of L) if(t>=a&&t<b){sub=s;talk=true;
    const k=Math.min(1,(t-a)/0.12); }
- $("sub").textContent=t<11.6?sub:"";
+ $("sub").textContent=t<11.2?sub:"";
  $("sub").style.transform=sub?`scale(${0.9+0.1*ease((t-(L.find(l=>t>=l[0]&&t<l[1])||[0])[0])/0.15)})`:"";
  // mouth
  const o=talk?(0.35+0.65*Math.abs(Math.sin(t*19)*Math.cos(t*7.3))):0;
  $("m").setAttribute("ry",6+o*30);$("m").setAttribute("rx",38-o*8);
  // dramatic brows/eyes
- const dr=(t>2.9&&t<4.9)||(t>8.3&&t<11);
+ const dr=(t>4.0&&t<5.93)||(t>9.0&&t<10.84);
  $("brows").setAttribute("transform",`translate(0,${dr?-8:0})`);
- const wink=t>6.6&&t<7.4;
+ const wink=t>6.6&&t<8.0;
  $("e1").setAttribute("cy",295);
  $("a").style.transform=`translateY(${Math.sin(t*3)*4}px) rotate(${talk?Math.sin(t*9)*1.2:0}deg)`;
  // camera: punch-in per cut, alternating
@@ -79,12 +79,12 @@ window.render=function(t){
  let w=0;for(const c of cuts){const d=t-c;if(d>=0&&d<0.15)w=Math.max(w,1-d/0.15)}
  $("wipe").style.opacity=w*0.85;
  // screen content swap
- $("ph").style.transform=`translateX(${t>5.3?ease((t-5.3)/.4)*70:0}px) rotate(${t>2.9?-8:0}deg)`;
- $("ch").style.transform=`scale(${t>0.6&&t<2.9?1+0.1*Math.sin(t*12):1}) translateX(${t>5.3?-ease((t-5.3)/.4)*70:0}px)`;
- $("swap").style.transform=`scale(${t>2.9?1+0.2*Math.abs(Math.sin(t*6)):0.0001}) rotate(${t*90}deg)`;
- $("end").style.display=t>=11.6?"flex":"none";
- const e=ease((t-11.6)/0.5);$("end").firstElementChild.style.transform=`scale(${0.6+0.4*e})`;$("end").style.opacity=t>=11.6?e:0;
- if(t>=11.6)$("end").style.opacity=1;
+ $("ph").style.transform=`translateX(${t>6.6?ease((t-6.6)/.4)*70:0}px) rotate(${t>2.9?-8:0}deg)`;
+ $("ch").style.transform=`scale(${t>0.5&&t<4.0?1+0.1*Math.sin(t*12):1}) translateX(${t>6.6?-ease((t-6.6)/.4)*70:0}px)`;
+ $("swap").style.transform=`scale(${t>4.0?1+0.2*Math.abs(Math.sin(t*6)):0.0001}) rotate(${t*90}deg)`;
+ $("end").style.display=t>=11.2?"flex":"none";
+ const e=ease((t-11.2)/0.5);$("end").firstElementChild.style.transform=`scale(${0.6+0.4*e})`;$("end").style.opacity=t>=11.2?e:0;
+ if(t>=11.2)$("end").style.opacity=1;
 };
 render(0);
 </script></div></body></html>
