@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:H;font-weight:700;src:url(heebo-hebrew-700-normal.woff2)}
+@font-face{font-family:H;font-weight:900;src:url(heebo-hebrew-900-normal.woff2)}
+#clip{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+html{overflow:hidden}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:H,sans-serif;direction:rtl}
+#cam{position:absolute;inset:0;transform-origin:50% 55%}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#1d3a7a,#0a1330 70%)}
+.grid{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 90px)}
+#screen{position:absolute;left:90px;top:150px;width:900px;height:640px;border:14px solid #111;border-radius:18px;background:linear-gradient(135deg,#0d1b4a,#2a1a6e);overflow:hidden;box-shadow:0 0 80px #4a7bff88}
+#live{position:absolute;right:30px;top:24px;background:#e10613;color:#fff;font-weight:900;font-size:40px;padding:6px 26px;border-radius:8px}
+#sh{position:absolute;left:30px;top:26px;color:#fff;font-weight:700;font-size:38px;opacity:.9}
+.phone{position:absolute;width:190px;height:330px;border-radius:34px;background:#222;border:8px solid #888;left:170px;top:190px}
+.phone:after{content:"";position:absolute;inset:14px;border-radius:20px;background:#555}
+.chg{position:absolute;left:560px;top:300px;width:170px;height:170px;background:#fff;border-radius:22px}
+.chg:after{content:"";position:absolute;left:70px;top:170px;width:30px;height:120px;background:#fff}
+.chg:before{content:"⚡";position:absolute;inset:0;font-size:110px;text-align:center;line-height:170px}
+#swap{position:absolute;left:380px;top:310px;font-size:150px;color:#ffd400;font-weight:900}
+#desk{position:absolute;left:0;right:0;top:1280px;height:220px;background:linear-gradient(#2b2f3a,#12141a);border-top:10px solid #4a7bff}
+svg#a{position:absolute;left:290px;top:790px;width:500px;height:700px}
+#tick{position:absolute;left:0;right:0;top:1500px;height:130px;background:#d90010;display:flex;align-items:center;border-top:6px solid #fff}
+#tick .tag{background:#fff;color:#d90010;font-weight:900;font-size:46px;height:100%;padding:0 34px;display:flex;align-items:center}
+#tick .tx{color:#fff;font-weight:900;font-size:62px;padding:0 34px;white-space:nowrap}
+#sub{position:absolute;left:60px;right:60px;top:1670px;text-align:center;color:#fff;font-weight:900;font-size:80px;line-height:1.15;text-shadow:0 0 12px #000,0 6px 0 #000,0 0 4px #000;-webkit-text-stroke:3px #000;paint-order:stroke fill}
+#wipe{position:absolute;inset:0;background:#fff;opacity:0}
+#end{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#ff3d5a,#7a0030 75%);display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#end .l{font-weight:900;font-size:300px;text-shadow:0 12px 0 #0004}
+#end .s{font-weight:900;font-size:110px;background:#fff;color:#c4002f;padding:10px 50px;border-radius:20px;margin-top:30px}
+</style></head><body><div id="clip">
+<div id="cam"><div id="bg"></div><div class="grid"></div>
+<div id="screen"><div id="live">● לייב</div><div id="sh">מהדורת חדשות מיוחדת</div><div class="phone" id="ph"></div><div id="swap">⇄</div><div class="chg" id="ch"></div></div>
+<svg id="a" viewBox="0 0 500 700">
+<rect x="60" y="470" width="380" height="240" rx="60" fill="#1b1b2a"/>
+<polygon points="215,470 285,470 250,560" fill="#fff"/>
+<rect x="215" y="400" width="70" height="80" fill="#e8b48f"/>
+<ellipse cx="250" cy="300" rx="120" ry="150" fill="#f2c4a0"/>
+<path d="M120 300 Q110 120 250 130 Q390 120 380 300 Q380 200 330 200 Q250 170 180 210 Q125 220 120 300Z" fill="#3a2316"/>
+<path d="M115 300 Q100 420 140 450 L150 300Z M385 300 Q400 420 360 450 L350 300Z" fill="#3a2316"/>
+<g id="brows"><rect x="170" y="255" width="60" height="10" rx="5" fill="#3a2316"/><rect x="270" y="255" width="60" height="10" rx="5" fill="#3a2316"/></g>
+<ellipse cx="200" cy="295" rx="20" ry="14" fill="#fff"/><ellipse cx="300" cy="295" rx="20" ry="14" fill="#fff"/>
+<circle id="e1" cx="200" cy="295" r="9" fill="#2a1a10"/><circle id="e2" cx="300" cy="295" r="9" fill="#2a1a10"/>
+<path d="M245 310 Q235 350 255 352" stroke="#c9906c" stroke-width="6" fill="none"/>
+<ellipse id="m" cx="250" cy="395" rx="38" ry="6" fill="#8a1c2b"/>
+<rect x="228" y="500" width="44" height="14" fill="#d90010"/>
+<rect x="318" y="520" width="28" height="60" rx="8" fill="#222"/>
+</svg>
+<div id="desk"></div>
+</div>
+<div id="tick"><div class="tag">חדשות</div><div class="tx">מטען תמורת אייפון ישן</div></div>
+<div id="sub"></div><div id="wipe"></div>
+<div id="end"><div class="l">ג'סטה</div><div class="s">נכנסים עכשיו</div></div>
+<script>
+const L=[[.6,2.7,"צריכים החלפה למטען?"],[2.9,4.9,"תמורת אייפון ישן!"],[5.3,7.9,"סתם תמורה, בשושו."],[8.3,11,"עכשיו נכנסים לג'סטה!"]];
+const cuts=[0.6,2.9,5.3,8.3,11.6];
+const $=id=>document.getElementById(id);
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+window.render=function(t){
+ let sub="",talk=false;
+ for(const [a,b,s] of L) if(t>=a&&t<b){sub=s;talk=true;
+   const k=Math.min(1,(t-a)/0.12); }
+ $("sub").textContent=t<11.6?sub:"";
+ $("sub").style.transform=sub?`scale(${0.9+0.1*ease((t-(L.find(l=>t>=l[0]&&t<l[1])||[0])[0])/0.15)})`:"";
+ // mouth
+ const o=talk?(0.35+0.65*Math.abs(Math.sin(t*19)*Math.cos(t*7.3))):0;
+ $("m").setAttribute("ry",6+o*30);$("m").setAttribute("rx",38-o*8);
+ // dramatic brows/eyes
+ const dr=(t>2.9&&t<4.9)||(t>8.3&&t<11);
+ $("brows").setAttribute("transform",`translate(0,${dr?-8:0})`);
+ const wink=t>6.6&&t<7.4;
+ $("e1").setAttribute("cy",295);
+ $("a").style.transform=`translateY(${Math.sin(t*3)*4}px) rotate(${talk?Math.sin(t*9)*1.2:0}deg)`;
+ // camera: punch-in per cut, alternating
+ let z=1.1,rot=0;
+ for(let i=0;i<cuts.length;i++){const c=cuts[i];if(t>=c){const p=(t-c);z=[1.2,1.1,1.3,1.15,1.1][i]+p*0.012;rot=[0,-1.2,1,-.8,0][i];}}
+ if(t<0.6){z=1.1+t*.05}
+ $("cam").style.transform=`scale(${z}) rotate(${rot}deg)`;
+ // flash/wipe at cuts
+ let w=0;for(const c of cuts){const d=t-c;if(d>=0&&d<0.15)w=Math.max(w,1-d/0.15)}
+ $("wipe").style.opacity=w*0.85;
+ // screen content swap
+ $("ph").style.transform=`translateX(${t>5.3?ease((t-5.3)/.4)*70:0}px) rotate(${t>2.9?-8:0}deg)`;
+ $("ch").style.transform=`scale(${t>0.6&&t<2.9?1+0.1*Math.sin(t*12):1}) translateX(${t>5.3?-ease((t-5.3)/.4)*70:0}px)`;
+ $("swap").style.transform=`scale(${t>2.9?1+0.2*Math.abs(Math.sin(t*6)):0.0001}) rotate(${t*90}deg)`;
+ $("end").style.display=t>=11.6?"flex":"none";
+ const e=ease((t-11.6)/0.5);$("end").firstElementChild.style.transform=`scale(${0.6+0.4*e})`;$("end").style.opacity=t>=11.6?e:0;
+ if(t>=11.6)$("end").style.opacity=1;
+};
+render(0);
+</script></div></body></html>
