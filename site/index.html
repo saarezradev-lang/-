@@ -22,6 +22,15 @@ button.alt{background:#fff}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .contact{background:#fff;color:var(--ink);padding:14px 22px;border-radius:14px;font-weight:700;text-align:center}
 #msg{min-height:22px;font-size:14px;margin-top:8px;opacity:.9}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:620px;margin:34px auto 0;width:100%}
+.plan{background:#fff;color:var(--ink);border-radius:18px;padding:22px;text-align:center;border:3px solid var(--ink);position:relative}
+.plan.pop{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)}
+.plan .badge{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:var(--gold);color:var(--ink);font-weight:900;font-size:13px;padding:3px 14px;border-radius:99px}
+.plan h3{font-size:26px;font-weight:900}
+.plan .price{font-size:44px;font-weight:900;color:var(--red);line-height:1.1;margin:8px 0}
+.plan .price small{font-size:16px;color:#556}
+.plan p{font-size:15px;color:#445;margin-bottom:14px;min-height:44px}
 </style>
 </head>
 <body>
@@ -33,7 +42,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <button id="play">נגן עם קול</button>
   <button class="alt" id="copy">העתק טקסט לשיתוף</button>
 </div>
-<div class="contact">[להשלים: מספר וואטסאפ או טלפון של ג'סטה]</div>
+<div class="plans" id="plans">
+  <div class="plan pop"><span class="badge">הכי פופולרי</span><h3>Plus</h3><div class="price">$6<small> / חודש</small></div><p>[להשלים: מה כלול ב-Plus]</p><button class="btn go">להרשמה</button></div>
+  <div class="plan"><h3>Pro</h3><div class="price">$27.90<small> / חודש</small></div><p>[להשלים: מה Pro מוסיף]</p><button class="btn alt go">להרשמה</button></div>
+</div>
+<div class="contact" id="contact">[להשלים: מספר וואטסאפ או טלפון של ג'סטה]</div>
 <div id="msg" role="status"></div>
 <script>
 var v=document.getElementById('v'),m=document.getElementById('msg');
@@ -46,6 +59,7 @@ document.getElementById('copy').addEventListener('click',function(){
   try{navigator.clipboard.writeText(t).then(function(){m.textContent='הטקסט הועתק.'},function(){m.textContent=t})}
   catch(e){m.textContent=t}
 });
+document.querySelectorAll('.go').forEach(function(b){b.addEventListener('click',function(){m.textContent='ההרשמה עדיין לא מחוברת. [להשלים: קישור הרשמה]'})});
 </script>
 </body>
 </html>
