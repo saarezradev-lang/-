@@ -1,11 +1,32 @@
-<div align="center">
+# צוות סוכני AI לשיווק
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+צוות של סוכני Claude Code (Subagents) שעובדים יחד: מעצב גרפי, מוצא לידים, מנהל קמפיינים ומנהל צוות שמתאם ביניהם. הצוות כללי ומתאים לכל מוצר או עסק. ברירת המחדל לדוגמה היא האפליקציה **Gesta – Service Swap** ([App Store](https://apps.apple.com/app/id6776802830)).
 
-  <h1>Built with AI Studio</h2>
+## הסוכנים
+| סוכן | תפקיד |
+|---|---|
+| `coordinator` | מנהל הצוות. מקבל משימה רחבה, מפרק ומפעיל את האחרים |
+| `graphic-designer` | באנרים, פוסטים, סטוריז, מודעות (SVG/HTML/PNG) |
+| `lead-finder` | איתור לקוחות, קהילות ומשפיענים, דירוג וטיוטות פנייה |
+| `campaign-manager` | מסרים, קופי, ערוצים, תקציב, לוח זמנים ומדדים |
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+ההגדרות נמצאות ב-`.claude/agents/`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## שימוש
+פתחו Claude Code בתיקיית הריפו ובקשו, למשל:
 
-</div>
+- `השתמש ב-coordinator כדי לתכנן קמפיין השקה לאפליקציה Gesta`
+- `בקש מ-graphic-designer שלושה פוסטים לאינסטגרם לגסטה`
+- `lead-finder: מצא 20 קהילות ישראליות שמתאימות לאפליקציה להחלפת שירותים`
+- `campaign-manager: תכנן שבועיים של תוכן אורגני בתקציב אפס`
+
+כדי לראות ולערוך סוכנים, הריצו `/agents`.
+
+## כללי עבודה
+- התוצרים נשמרים ב-`output/` (לא נכנסים ל-git).
+- הסוכנים מכינים טיוטות. פרסום, שליחת הודעות והוצאת כסף נעשים רק באישורכם.
+- אין המצאת נתונים, ביקורות או לידים.
+- כל הסוכנים רצים על Sonnet ואפשר לשנות בשדה `model` בראש כל קובץ.
+
+## הרחבה
+כדי להוסיף סוכן, צרו קובץ `.md` חדש ב-`.claude/agents/` עם `name`, `description`, `tools` והנחיות, והוסיפו אותו לרשימת הצוות של `coordinator`.
