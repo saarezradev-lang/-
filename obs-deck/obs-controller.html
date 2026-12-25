@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>שלט OBS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<style>
+:root{
+  --bg:#0a0b0d;--device:#15171c;--device-2:#101217;--bezel:#26292f;
+  --ink:#f3f5f7;--ink-dim:#9aa0aa;--line:#2a2d34;--accent:#36d1b7;
+  --live:#ff3b3b;--rec:#ff8a3b;--ok:#36c26e;--radius:14px;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(130% 100% at 50% 0%,#17191f,var(--bg) 60%);color:var(--ink);
+  font-family:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header h1{font-size:18px;margin:0;font-weight:700;margin-inline-end:auto}
+.pill{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:6px 12px;
+  border-radius:999px;background:#191b21;border:1px solid var(--line);white-space:nowrap}
+.pill .d{width:8px;height:8px;border-radius:50%;background:#64748b}
+.pill.ok .d{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.pill.bad .d{background:var(--live)}
+.pill.wait .d{background:#f6c531;box-shadow:0 0 8px #f6c531}
+
+.card{background:linear-gradient(180deg,var(--device),var(--device-2));border:1px solid var(--bezel);
+  border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 20px 40px -28px #000}
+.card h2{font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--ink-dim);
+  margin:0 0 10px;font-weight:600}
+
+.conn{display:grid;grid-template-columns:1fr 92px;gap:8px}
+.conn .full{grid-column:1/-1}
+label.f{display:block;font-size:11px;color:var(--ink-dim);margin:0 0 4px}
+input{width:100%;background:#0f1115;border:1px solid var(--line);border-radius:10px;color:var(--ink);
+  font-size:15px;padding:10px 11px;font-family:inherit}
+input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.btn{appearance:none;border:1px solid var(--line);background:#20232a;color:var(--ink);border-radius:11px;
+  padding:11px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:transform .07s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#04231d}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.tile{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:var(--radius);
+  background:#1b1d22;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;padding:8px;font-weight:600;font-size:13px;text-align:center;
+  transition:transform .07s,box-shadow .12s,background .12s;-webkit-tap-highlight-color:transparent}
+.tile .ic{font-size:26px;line-height:1}
+.tile:active{transform:translateY(2px) scale(.98)}
+.tile.active{background:#2a1416;border-color:var(--live);box-shadow:0 0 0 2px var(--live) inset,0 0 18px -4px var(--live)}
+.tile.active::after{content:"ON AIR";position:absolute;top:6px;inset-inline-start:7px;font-size:8px;
+  font-weight:800;letter-spacing:.5px;background:var(--live);color:#fff;padding:1px 5px;border-radius:999px}
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ctl{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;
+  background:#16181d;padding:12px;cursor:pointer;font-weight:600;font-size:14px;transition:transform .07s}
+.ctl:active{transform:scale(.98)}
+.ctl .ic{font-size:20px}
+.ctl .st{margin-inline-start:auto;font-size:11px;color:var(--ink-dim);font-weight:700}
+.ctl.on{border-color:var(--accent)}
+.ctl.live{background:#2a1416;border-color:var(--live)} .ctl.live .st{color:#ff8e8e}
+.ctl.recing{background:#2a1e14;border-color:var(--rec)} .ctl.recing .st{color:#ffc08e}
+.ctl.muted{background:#2a1416;border-color:var(--live)} .ctl.muted .st{color:#ff8e8e}
+.empty{color:var(--ink-dim);font-size:13px;padding:6px 2px}
+.log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--ink-dim);
+  background:#0d0f13;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:34px;
+  white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:auto}
+.hide{display:none!important}
+details summary{cursor:pointer;color:var(--ink-dim);font-size:12px}
+.note{font-size:11px;color:var(--ink-dim);margin-top:8px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎛️ שלט OBS</h1>
+    <div class="pill" id="pill"><span class="d"></span><span id="pillTxt">מנותק</span></div>
+  </header>
+
+  <div class="card">
+    <h2>חיבור ל‑OBS</h2>
+    <div class="conn">
+      <div class="full">
+        <label class="f" for="host">כתובת ה‑IP של המחשב עם OBS</label>
+        <input id="host" inputmode="decimal" placeholder="למשל 192.168.1.20 או localhost">
+      </div>
+      <div>
+        <label class="f" for="port">פורט</label>
+        <input id="port" inputmode="numeric" value="4455">
+      </div>
+      <div class="full">
+        <label class="f" for="pass">סיסמת ה‑WebSocket (אם מוגדרת)</label>
+        <input id="pass" type="password" placeholder="מתוך OBS → Tools → WebSocket Server Settings">
+      </div>
+      <button class="btn primary full" id="connBtn">התחברות</button>
+    </div>
+    <div class="note">נשמר מקומית בדפדפן הזה בלבד. הדף חייב להיטען דרך <b>http://</b> או <b>file://</b> (לא https) כדי שהחיבור ל‑OBS יעבוד.</div>
+  </div>
+
+  <div class="card hide" id="scenesCard">
+    <h2>סצנות</h2>
+    <div class="grid" id="scenes"></div>
+  </div>
+
+  <div class="card hide" id="ctlCard">
+    <h2>בקרה</h2>
+    <div class="controls" id="controls"></div>
+  </div>
+
+  <div class="card hide" id="audioCard">
+    <h2>אודיו — Mute</h2>
+    <div class="controls" id="audio"></div>
+  </div>
+
+  <div class="card">
+    <details><summary>יומן / שגיאות</summary>
+      <div class="log" id="log" style="margin-top:9px"></div>
+    </details>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ========= SHA-256 (pure JS — works on plain http where crypto.subtle is blocked) ========= */
+var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function rotr(x,n){return (x>>>n)|(x<<(32-n));}
+function sha256bytes(msg){
+  var l=msg.length,one=l+1,pad=(56-(one%64)+64)%64,total=one+pad+8,m=new Uint8Array(total);
+  m.set(msg);m[l]=0x80;
+  var bits=l*8,hi=Math.floor(bits/4294967296),lo=bits>>>0;
+  m[total-8]=(hi>>>24)&255;m[total-7]=(hi>>>16)&255;m[total-6]=(hi>>>8)&255;m[total-5]=hi&255;
+  m[total-4]=(lo>>>24)&255;m[total-3]=(lo>>>16)&255;m[total-2]=(lo>>>8)&255;m[total-1]=lo&255;
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var w=new Int32Array(64),i,off;
+  for(off=0;off<total;off+=64){
+    for(i=0;i<16;i++)w[i]=(m[off+i*4]<<24)|(m[off+i*4+1]<<16)|(m[off+i*4+2]<<8)|m[off+i*4+3];
+    for(i=16;i<64;i++){var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+      var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i=0;i<64;i++){var S1=rotr(e,6)^rotr(e,11)^rotr(e,25),ch=(e&f)^(~e&g),
+      t1=(h+S1+ch+K[i]+w[i])|0,S0=rotr(a,2)^rotr(a,13)^rotr(a,22),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  var out=new Uint8Array(32);
+  for(i=0;i<8;i++){out[i*4]=(H[i]>>>24)&255;out[i*4+1]=(H[i]>>>16)&255;out[i*4+2]=(H[i]>>>8)&255;out[i*4+3]=H[i]&255;}
+  return out;
+}
+function b64(bytes){var s="";for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s);}
+function sha256b64(str){return b64(sha256bytes(new TextEncoder().encode(str)));}
+function obsAuth(password,salt,challenge){return sha256b64(sha256b64(password+salt)+challenge);}
+
+/* ========= OBS WebSocket v5 client ========= */
+var ws=null,want=false,ridc=0,pending={},reconnTimer=null;
+var el=function(id){return document.getElementById(id);};
+var state={scenes:[],current:"",stream:false,record:false,recordPaused:false,studio:false,vcam:false,audio:[]};
+
+function log(msg){var L=el("log");var t=new Date().toLocaleTimeString("he-IL");
+  L.textContent=("["+t+"] "+msg+"\n"+L.textContent).slice(0,4000);}
+function setPill(cls,txt){el("pill").className="pill"+(cls?" "+cls:"");el("pillTxt").textContent=txt;}
+
+function connect(){
+  var host=el("host").value.trim().replace(/^wss?:\/\//i,"").replace(/^https?:\/\//i,"").replace(/\/.*$/,"");
+  var port=el("port").value.trim()||"4455";
+  if(!host){log("יש להזין כתובת IP");return;}
+  want=true;clearTimeout(reconnTimer);
+  try{localStorage.setItem("obs.conn",JSON.stringify({host:host,port:port,pass:el("pass").value}));}catch(e){}
+  var url="ws://"+host+":"+port;
+  setPill("wait","מתחבר…");log("מתחבר אל "+url);
+  try{ws=new WebSocket(url);}catch(e){log("שגיאת חיבור: "+e.message);setPill("bad","שגיאה");return;}
+  ws.onopen=function(){log("WebSocket פתוח — ממתין ל‑Hello");};
+  ws.onmessage=onMessage;
+  ws.onerror=function(){log("שגיאת רשת. בדקו IP/פורט, שאותה רשת WiFi, ושה‑WebSocket מופעל ב‑OBS.");};
+  ws.onclose=function(ev){
+    cleanupUI();
+    if(want){setPill("bad","מנותק — מנסה שוב");reconnTimer=setTimeout(connect,3000);}
+    else setPill("","מנותק");
+    log("החיבור נסגר"+(ev&&ev.code?(" (code "+ev.code+")"):""));
+  };
+}
+function disconnect(){want=false;clearTimeout(reconnTimer);if(ws){try{ws.close();}catch(e){}}ws=null;setPill("","מנותק");}
+
+function send(obj){ws.send(JSON.stringify(obj));}
+function onMessage(evt){
+  var msg;try{msg=JSON.parse(evt.data);}catch(e){return;}
+  var op=msg.op,d=msg.d;
+  if(op===0){ // Hello
+    var id={rpcVersion:1,eventSubscriptions:2047};
+    if(d.authentication){
+      var pass=el("pass").value;
+      id.authentication=obsAuth(pass,d.authentication.salt,d.authentication.challenge);
+    }
+    send({op:1,d:id});
+  }else if(op===2){ // Identified
+    setPill("ok","מחובר");log("מחובר ל‑OBS ✓");onIdentified();
+  }else if(op===7){ // RequestResponse
+    var p=pending[d.requestId];if(p){delete pending[d.requestId];
+      if(d.requestStatus&&d.requestStatus.result)p.res(d.responseData||{});
+      else p.rej((d.requestStatus&&d.requestStatus.comment)||"request failed");}
+  }else if(op===5){ // Event
+    onEvent(d.eventType,d.eventData||{});
+  }
+}
+function req(type,data){
+  return new Promise(function(res,rej){
+    if(!ws||ws.readyState!==1){rej("לא מחובר");return;}
+    var id="r"+(++ridc);pending[id]={res:res,rej:rej};
+    send({op:6,d:{requestType:type,requestId:id,requestData:data||{}}});
+    setTimeout(function(){if(pending[id]){delete pending[id];rej("timeout");}},8000);
+  });
+}
+
+/* ========= initial load ========= */
+function onIdentified(){
+  loadScenes();
+  Promise.all([
+    req("GetStreamStatus").then(function(r){state.stream=!!r.outputActive;}).catch(nop),
+    req("GetRecordStatus").then(function(r){state.record=!!r.outputActive;state.recordPaused=!!r.outputPaused;}).catch(nop),
+    req("GetStudioModeEnabled").then(function(r){state.studio=!!r.studioModeEnabled;}).catch(nop),
+    req("GetVirtualCamStatus").then(function(r){state.vcam=!!r.outputActive;}).catch(nop)
+  ]).then(renderControls);
+  loadAudio();
+}
+function nop(){}
+function loadScenes(){
+  req("GetSceneList").then(function(r){
+    state.current=r.currentProgramSceneName||"";
+    var s=(r.scenes||[]).slice();
+    s.sort(function(a,b){return (b.sceneIndex||0)-(a.sceneIndex||0);});
+    state.scenes=s.map(function(x){return x.sceneName;});
+    renderScenes();
+  }).catch(function(e){log("שגיאת סצנות: "+e);});
+}
+function loadAudio(){
+  req("GetSpecialInputs").then(function(r){
+    var names=[];["mic1","mic2","mic3","mic4","desktop1","desktop2"].forEach(function(k){if(r[k])names.push(r[k]);});
+    state.audio=names.map(function(n){return {name:n,muted:false};});
+    renderAudio();
+    state.audio.forEach(function(a){
+      req("GetInputMute",{inputName:a.name}).then(function(r2){a.muted=!!r2.inputMuted;renderAudio();}).catch(nop);
+    });
+  }).catch(function(e){log("שגיאת אודיו: "+e);});
+}
+
+/* ========= render ========= */
+function renderScenes(){
+  el("scenesCard").classList.remove("hide");
+  var g=el("scenes");g.textContent="";
+  if(!state.scenes.length){g.innerHTML='<div class="empty">לא נמצאו סצנות</div>';return;}
+  state.scenes.forEach(function(name){
+    var t=document.createElement("button");t.className="tile"+(name===state.current?" active":"");
+    var ic=document.createElement("span");ic.className="ic";ic.textContent="🎬";t.appendChild(ic);
+    var lb=document.createElement("span");lb.textContent=name;t.appendChild(lb);
+    t.addEventListener("click",function(){
+      req("SetCurrentProgramScene",{sceneName:name}).catch(function(e){log("החלפת סצנה נכשלה: "+e);});
+    });
+    g.appendChild(t);
+  });
+}
+function ctlTile(ic,label,stateTxt,cls,onClick){
+  var b=document.createElement("button");b.className="ctl"+(cls?" "+cls:"");
+  var i=document.createElement("span");i.className="ic";i.textContent=ic;b.appendChild(i);
+  var l=document.createElement("span");l.textContent=label;b.appendChild(l);
+  var s=document.createElement("span");s.className="st";s.textContent=stateTxt;b.appendChild(s);
+  b.addEventListener("click",onClick);return b;
+}
+function renderControls(){
+  el("ctlCard").classList.remove("hide");
+  var c=el("controls");c.textContent="";
+  c.appendChild(ctlTile("📡","שידור",state.stream?"משדר":"כבוי",state.stream?"live":"",function(){
+    req("ToggleStream").catch(function(e){log("שידור: "+e);});}));
+  c.appendChild(ctlTile("⏺️","הקלטה",state.record?(state.recordPaused?"מושהה":"מקליט"):"כבוי",state.record?"recing":"",function(){
+    req("ToggleRecord").catch(function(e){log("הקלטה: "+e);});}));
+  if(state.record)
+    c.appendChild(ctlTile("⏯️","השהיית הקלטה",state.recordPaused?"מושהה":"פעיל","",function(){
+      req("ToggleRecordPause").catch(function(e){log("השהיה: "+e);});}));
+  c.appendChild(ctlTile("🎞️","Studio Mode",state.studio?"פעיל":"כבוי",state.studio?"on":"",function(){
+    req("SetStudioModeEnabled",{studioModeEnabled:!state.studio}).catch(function(e){log("Studio: "+e);});}));
+  c.appendChild(ctlTile("📷","מצלמה וירטואלית",state.vcam?"פעיל":"כבוי",state.vcam?"on":"",function(){
+    req("ToggleVirtualCam").catch(function(e){log("VCam: "+e);});}));
+}
+function renderAudio(){
+  if(!state.audio.length){el("audioCard").classList.add("hide");return;}
+  el("audioCard").classList.remove("hide");
+  var a=el("audio");a.textContent="";
+  state.audio.forEach(function(inp){
+    a.appendChild(ctlTile(inp.muted?"🔇":"🔊",inp.name,inp.muted?"מושתק":"פתוח",inp.muted?"muted":"",function(){
+      req("ToggleInputMute",{inputName:inp.name}).catch(function(e){log("Mute: "+e);});
+    }));
+  });
+}
+function cleanupUI(){["scenesCard","ctlCard","audioCard"].forEach(function(id){el(id).classList.add("hide");});}
+
+/* ========= live events ========= */
+function onEvent(type,d){
+  switch(type){
+    case "CurrentProgramSceneChanged": state.current=d.sceneName;renderScenes();break;
+    case "SceneListChanged": case "SceneCreated": case "SceneRemoved": case "SceneNameChanged": loadScenes();break;
+    case "StreamStateChanged": state.stream=!!d.outputActive;renderControls();break;
+    case "RecordStateChanged":
+      state.record=!!d.outputActive;
+      if(d.outputState){state.recordPaused=(d.outputState==="OBS_WEBSOCKET_OUTPUT_PAUSED");}
+      renderControls();break;
+    case "StudioModeStateChanged": state.studio=!!d.studioModeEnabled;renderControls();break;
+    case "VirtualcamStateChanged": state.vcam=!!d.outputActive;renderControls();break;
+    case "InputMuteStateChanged":
+      state.audio.forEach(function(a){if(a.name===d.inputName)a.muted=!!d.inputMuted;});renderAudio();break;
+    case "InputCreated": case "InputRemoved": loadAudio();break;
+  }
+}
+
+/* ========= boot ========= */
+el("connBtn").addEventListener("click",function(){
+  if(ws&&ws.readyState===1){disconnect();this.textContent="התחברות";this.classList.add("primary");}
+  else{connect();}
+});
+function updateBtn(){var b=el("connBtn");var on=ws&&ws.readyState===1;
+  b.textContent=on?"ניתוק":"התחברות";b.classList.toggle("primary",!on);}
+setInterval(updateBtn,800);
+(function(){try{var s=JSON.parse(localStorage.getItem("obs.conn")||"{}");
+  if(s.host)el("host").value=s.host;if(s.port)el("port").value=s.port;if(s.pass)el("pass").value=s.pass;}catch(e){}})();
+</script>
+</body>
+</html>
